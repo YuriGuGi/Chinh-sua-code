@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UISOCIAL — Premium Design Assets</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* ===== AUTH PANEL (embedded in hero) ===== */
+        .auth-container {
+            width: 100%; max-width: 420px;
+            height: 500px;
+            position: relative;
+            overflow: hidden;
+            border-radius: 20px;
+            background: #111118;
+            border: 1px solid rgba(139,92,246,0.12);
+            box-shadow: 0 30px 80px rgba(0,0,0,0.4);
+        }
+        .auth-panel {
+            position: absolute; top: 0; width: 50%; height: 100%;
+            transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+        .auth-panel.left  { left: 0; z-index: 2; border-radius: 20px 0 0 20px; overflow: hidden; }
+        .auth-panel.right { right: 0; background: #111118; border-radius: 0 20px 20px 0; overflow: hidden; }
+        .auth-container.active .auth-panel.left  { transform: translateX(100%); }
+        .auth-container.active .auth-panel.right { transform: translateX(-100%); }
+
+        .auth-form-slider {
+            display: flex; width: 200%; height: 100%;
+            transition: transform 0.55s cubic-bezier(0.65, 0, 0.35, 1);
+        }
+        .auth-container.active .auth-form-slider { transform: translateX(-50%); }
+
+        .auth-form-box {
+            width: 50%; display: flex;
+            justify-content: center; align-items: center;
+            padding: 24px;
+        }
+
+        .auth-overlay {
+            position: absolute; width: 50%; height: 100%;
+            left: 50%; top: 0;
+            background: linear-gradient(160deg, #1e1040 0%, #18102a 40%, #111118 100%);
+            color: white;
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            text-align: center;
+            transition: transform 0.6s cubic-bezier(0.65, 0, 0.35, 1);
+            z-index: 10; padding: 30px;
+        }
+        .auth-container.active .auth-overlay { transform: translateX(-100%); }
+
+        #authSlider {
+            transition: background-image 0.5s ease-in-out, opacity 0.5s;
+        }
+        .fade-out { opacity: 0; }
+        .fade-in  { opacity: 1; }
+
+        .auth-input {
+            width: 100%; padding: 11px 14px;
+            background: rgba(255,255,255,0.03);
+            border: 1.5px solid rgba(139,92,246,0.12);
+            border-radius: 10px; color: #e4e4ed;
+            font-size: 13px; outline: none; font-family: 'Inter', sans-serif;
+            transition: all 0.3s;
+        }
+        .auth-input:focus { border-color: #8b5cf6; background: rgba(139,92,246,0.04); }
+        .auth-input::placeholder { color: #5c5c6a; }
+
+        .auth-msg { min-height: 20px; font-size: 12px; margin-top: 8px; }
+        .auth-msg.success { color: #5ee6a8; }
+        .auth-msg.error   { color: #f87171; }
+
+        @media (max-width: 1023px) {
+            .auth-container { max-width: 100%; height: 480px; }
+        }
+    </style>
+</head>
+<body class="bg-[#0a0a13] text-[#e4e4ed] antialiased">
+
+<!-- ========== NAVBAR ========== -->
+<header id="navbar" class="fixed top-0 left-0 right-0 z-50 py-4 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 flex items-center justify-between">
+        <a href="#" class="flex items-center gap-2 no-underline">
+            <span class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white font-black text-sm">U</span>
+            <span class="text-lg font-extrabold tracking-tight text-white">UI<span class="gradient-text">SOCIAL</span></span>
+        </a>
+        <nav class="hidden md:flex items-center gap-10">
+            <a href="#home" class="nav-link">Home</a>
+            <a href="#assets" class="nav-link">Assets</a>
+            <a href="#features" class="nav-link">Features</a>
+            <a href="/dashboard" class="btn-primary text-sm">Dashboard</a>
+        </nav>
+        <button id="menuToggle" class="md:hidden text-white text-2xl bg-transparent border-0 cursor-pointer p-2">&#9776;</button>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden px-5 pb-4 space-y-2">
+        <a href="#home" class="block py-2 text-[#8e8e9a] hover:text-white no-underline text-sm font-medium">Home</a>
+        <a href="#assets" class="block py-2 text-[#8e8e9a] hover:text-white no-underline text-sm font-medium">Assets</a>
+        <a href="#features" class="block py-2 text-[#8e8e9a] hover:text-white no-underline text-sm font-medium">Features</a>
+        <a href="/dashboard" class="btn-primary inline-block mt-2 text-sm">Dashboard</a>
+    </div>
+</header>
+
+<!-- ========== HERO + AUTH PANEL ========== -->
+<section id="home" class="relative min-h-screen flex items-center overflow-hidden">
+    <div class="glow-orb violet w-[600px] h-[600px] -top-40 -right-40"></div>
+    <div class="glow-orb indigo w-[400px] h-[400px] bottom-20 -left-20"></div>
+
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 w-full py-28 md:py-32">
+        <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center relative z-10">
+
+            <!-- LEFT: Text -->
+            <div class="anim-fade-up">
+                <div class="inline-flex items-center gap-2 bg-[#16161f] border border-[rgba(139,92,246,0.12)] rounded-full px-4 py-1.5 mb-6">
+                    <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
+                    <span class="text-xs font-medium text-[#8e8e9a] tracking-wide">2,400+ assets added this month</span>
+                </div>
+
+                <h1 class="display-xl mb-6">
+                    Design assets
+                    <span class="gradient-text">curated</span> for
+                    creators
+                </h1>
+
+                <p class="text-[#8e8e9a] text-base md:text-lg leading-relaxed mb-8 max-w-lg">
+                    Premium UI kits, icon packs, templates, and 3D assets — hand-picked
+                    by designers, for designers. Stop starting from scratch.
+                </p>
+
+                <div class="flex gap-10 pt-6 border-t border-[rgba(139,92,246,0.06)]">
+                    <div><span class="stat-number gradient-text">12K</span><p class="text-xs text-[#5c5c6a] mt-1">Creators</p></div>
+                    <div><span class="stat-number gradient-text">8K</span><p class="text-xs text-[#5c5c6a] mt-1">Assets</p></div>
+                    <div><span class="stat-number gradient-text">4.9</span><p class="text-xs text-[#5c5c6a] mt-1">Rating</p></div>
+                </div>
+            </div>
+
+            <!-- RIGHT: Auth Panel (Login / Register slider) -->
+            <div class="flex justify-center lg:justify-end anim-fade-up" style="animation-delay:0.2s">
+                <div class="auth-container" id="authContainer">
+                    <!-- LEFT PANEL — Image Slider -->
+                    <div class="auth-panel left bg-[#0a0a13]">
+                        <div id="authSlider" class="absolute inset-0 w-full h-full bg-cover bg-center transition-all duration-700"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#0a0a13] via-[#0a0a13]/20 to-transparent"></div>
+                        <div class="relative z-10 p-6 text-white flex flex-col justify-between h-full">
+                            <div class="flex justify-between items-center">
+                                <div class="flex items-center gap-2">
+                                    <span class="w-6 h-6 rounded-md bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white font-black text-[9px]">U</span>
+                                    <span class="font-bold text-xs">UISOCIAL</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <button id="goRegister" class="text-[11px] bg-transparent border-0 text-white/70 cursor-pointer hover:text-white transition">Sign Up</button>
+                                    <button class="border border-white/15 px-2.5 py-1 rounded-full text-[11px] bg-transparent text-white/70 cursor-pointer hover:border-white/30 transition">Join</button>
+                                </div>
+                            </div>
+                            <div>
+                                <p class="text-white/40 text-[10px] uppercase tracking-[0.15em] mb-1">Featured Work</p>
+                                <div class="flex items-center gap-2.5 mt-3">
+                                    <img src="https://i.pravatar.cc/36" class="rounded-full ring-2 ring-white/10" alt="avatar">
+                                    <div>
+                                        <p class="font-semibold text-xs">Alex Chen</p>
+                                        <p class="text-[10px] text-white/40">Product Designer</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex gap-2">
+                                <button onclick="prevSlide()" class="w-8 h-8 flex items-center justify-center rounded-full border border-white/12 text-white/50 hover:bg-white/10 hover:text-white transition bg-transparent cursor-pointer text-xs">&#10094;</button>
+                                <button onclick="nextSlide()" class="w-8 h-8 flex items-center justify-center rounded-full border border-white/12 text-white/50 hover:bg-white/10 hover:text-white transition bg-transparent cursor-pointer text-xs">&#10095;</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RIGHT PANEL — Forms -->
+                    <div class="auth-panel right">
+                        <div class="auth-form-slider">
+                            <!-- LOGIN FORM -->
+                            <div class="auth-form-box">
+                                <div class="w-full max-w-[280px]">
+                                    <div class="flex items-center gap-2 mb-6">
+                                        <span class="w-6 h-6 rounded-md bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white font-black text-[9px]">U</span>
+                                        <span class="font-bold text-xs text-white">UISOCIAL</span>
+                                    </div>
+                                    <h2 class="text-2xl font-extrabold text-white mb-1 tracking-tight">Welcome back</h2>
+                                    <p class="text-[#5c5c6a] text-xs mb-6">Sign in to your account</p>
+
+                                    <form id="loginForm" class="space-y-3">
+                                        <input id="loginUsername" class="auth-input" placeholder="Username" autocomplete="username" required>
+                                        <input id="loginPassword" class="auth-input" type="password" placeholder="Password" autocomplete="current-password" required>
+                                        <div class="text-right">
+                                            <a href="#" class="text-violet-400 text-[11px] hover:underline">Forgot password?</a>
+                                        </div>
+                                        <button type="submit" class="btn-primary w-full justify-center text-sm">Sign In</button>
+                                    </form>
+                                    <p class="text-center text-[11px] mt-4 text-[#5c5c6a]">
+                                        Don't have an account?
+                                        <span id="goRegister2" class="text-violet-400 cursor-pointer hover:underline font-medium">Sign up</span>
+                                    </p>
+                                    <div id="loginMsg" class="auth-msg"></div>
+                                </div>
+                            </div>
+
+                            <!-- REGISTER FORM -->
+                            <div class="auth-form-box">
+                                <div class="w-full max-w-[280px]">
+                                    <div class="flex items-center gap-2 mb-6">
+                                        <span class="w-6 h-6 rounded-md bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white font-black text-[9px]">U</span>
+                                        <span class="font-bold text-xs text-white">UISOCIAL</span>
+                                    </div>
+                                    <h2 class="text-2xl font-extrabold text-white mb-1 tracking-tight">Create account</h2>
+                                    <p class="text-[#5c5c6a] text-xs mb-6">Join the community</p>
+
+                                    <form id="registerForm" class="space-y-3">
+                                        <input id="regUsername" class="auth-input" placeholder="Username" autocomplete="username" required>
+                                        <input id="regEmail" class="auth-input" type="email" placeholder="Email address" required>
+                                        <input id="regPassword" class="auth-input" type="password" placeholder="Password (min 6 chars)" minlength="6" required>
+                                        <button type="submit" class="btn-primary w-full justify-center text-sm">Create Account</button>
+                                    </form>
+                                    <p class="text-center text-[11px] mt-4 text-[#5c5c6a]">
+                                        Already have an account?
+                                        <span id="goLogin2" class="text-violet-400 cursor-pointer hover:underline font-medium">Sign in</span>
+                                    </p>
+                                    <div id="regMsg" class="auth-msg"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- OVERLAY -->
+                    <div class="auth-overlay">
+                        <div class="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white font-black text-lg mb-5">U</div>
+                        <h1 class="text-xl font-extrabold mb-1">Switch Mode</h1>
+                        <p class="text-white/35 text-xs mb-6">Toggle between login & register</p>
+                        <button id="goLogin" class="border border-white/15 bg-transparent text-white px-5 py-2 rounded-full cursor-pointer font-semibold text-xs hover:bg-white/10 hover:border-white/25 transition">Sign In</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== ASSETS GRID ========== -->
+<section id="assets" class="section-pad relative">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 relative z-10">
+        <div class="text-center mb-10">
+            <p class="text-xs font-semibold tracking-[0.15em] uppercase text-violet-400 mb-3">&#9670; Browse Collection</p>
+            <h2 class="display-lg mb-4">Curated <span class="gradient-text">Design Assets</span></h2>
+            <p class="text-[#8e8e9a] max-w-lg mx-auto">UI kits, icon packs, templates, and 3D assets. Every item reviewed for quality.</p>
+        </div>
+        <div class="filter-bar" id="filterBar"></div>
+        <div id="assetGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+    </div>
+</section>
+
+<!-- ========== FEATURES — BENTO ========== -->
+<section id="features" class="section-muted section-pad">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8">
+        <div class="text-center mb-14">
+            <p class="text-xs font-semibold tracking-[0.15em] uppercase text-violet-400 mb-3">&#9670; Why UISOCIAL</p>
+            <h2 class="display-lg mb-4">Built for <span class="gradient-text">designers</span></h2>
+            <p class="text-[#8e8e9a] max-w-lg mx-auto">Everything you need to ship beautiful products faster.</p>
+        </div>
+        <div class="bento-grid">
+            <div class="bento-card col-3">
+                <div class="bento-icon">&#x1F4E6;</div>
+                <h4>Ready-to-use assets</h4>
+                <p>Every asset is organized, layered, and documented. Drop them into your project and go — no cleanup needed.</p>
+            </div>
+            <div class="bento-card col-3">
+                <div class="bento-icon">&#x2728;</div>
+                <h4>Quality guaranteed</h4>
+                <p>Our team reviews every submission for design quality, file organization, and usability before it goes live.</p>
+            </div>
+            <div class="bento-card col-2">
+                <div class="bento-icon">&#x26A1;</div>
+                <h4>Instant download</h4>
+                <p>No waiting. Purchase and download immediately. All files include source formats.</p>
+            </div>
+            <div class="bento-card col-2">
+                <div class="bento-icon">&#x1F503;</div>
+                <h4>Regular updates</h4>
+                <p>Assets are updated regularly. Buy once, get all future updates free.</p>
+            </div>
+            <div class="bento-card col-2">
+                <div class="bento-icon">&#x1F465;</div>
+                <h4>12,000+ creators</h4>
+                <p>Join a growing community of designers and developers using UISOCIAL daily.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer class="border-t border-[rgba(139,92,246,0.06)] py-8">
+    <div class="max-w-7xl mx-auto px-5 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-2">
+            <span class="w-6 h-6 rounded-md bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white font-black text-[10px]">U</span>
+            <span class="text-sm font-semibold text-[#8e8e9a]">UISOCIAL</span>
+        </div>
+        <p class="text-xs text-[#5c5c6a]">Made with <span class="text-violet-400">&#9829;</span> by Nguyen · JSA36 &nbsp;|&nbsp; &copy; 2026 UISOCIAL</p>
+    </div>
+</footer>
+
+<script>
+    const API = '';
+
+    // ===== AUTH PANEL TOGGLE =====
+    const authContainer = document.getElementById('authContainer');
+    const goRegister = () => authContainer.classList.add('active');
+    const goLogin = () => authContainer.classList.remove('active');
+
+    document.getElementById('goRegister').onclick = goRegister;
+    document.getElementById('goRegister2').onclick = goRegister;
+    document.getElementById('goLogin').onclick = goLogin;
+    document.getElementById('goLogin2').onclick = goLogin;
+
+    // Image slider
+    const images = [
+        'https://images.unsplash.com/photo-1618788372246-79faff0c3742?w=600',
+        'https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600',
+        'https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=600'
+    ];
+    let current = 0;
+    const slider = document.getElementById('authSlider');
+    slider.style.backgroundImage = `url(${images[0]})`;
+
+    function updateBg() {
+        slider.classList.add('fade-out');
+        setTimeout(() => {
+            slider.style.backgroundImage = `url(${images[current]})`;
+            slider.classList.remove('fade-out');
+        }, 300);
+    }
+    function nextSlide() { current = (current + 1) % images.length; updateBg(); }
+    function prevSlide() { current = (current - 1 + images.length) % images.length; updateBg(); }
+    setInterval(nextSlide, 10000);
+
+    function showMsg(el, text, type) {
+        el.textContent = text;
+        el.className = 'auth-msg ' + type;
+    }
+
+    // Login
+    
+
+    // Register
+    
+
+    // ===== NAVBAR =====
+    window.addEventListener('scroll', () => {
+        document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+    });
+    document.getElementById('menuToggle').addEventListener('click', () => {
+        document.getElementById('mobileMenu').classList.toggle('hidden');
+    });
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+        a.addEventListener('click', function(e) {
+            const el = document.querySelector(this.getAttribute('href'));
+            if (el) { e.preventDefault(); el.scrollIntoView({ behavior: 'smooth' }); }
+        });
+    });
+
+    // ===== ASSETS =====
+    function esc(s) {
+        return String(s).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#039;');
+    }
+    function fmt(n) { return Number(n).toLocaleString('vi-VN') + '₫'; }
+
+    let currentCat = '';
+    let allProds = [];
+
+    async function loadAssets() {
+        const grid = document.getElementById('assetGrid');
+        try {
+            const res = await fetch(API + '/api/products');
+            const data = await res.json();
+            if (!data.success || data.products.length === 0) {
+                grid.innerHTML = '<p class="text-center text-[#5c5c6a] col-span-full py-10">No assets yet. Check back soon.</p>';
+                return;
+            }
+            allProds = data.products;
+            const cats = [...new Set(data.products.map(p => p.category))];
+            document.getElementById('filterBar').innerHTML =
+                '<span class="chip active" data-cat="">All</span>' +
+                cats.map(c => `<span class="chip" data-cat="${esc(c)}">${esc(c)}</span>`).join('');
+
+            document.getElementById('filterBar').querySelectorAll('.chip').forEach(chip => {
+                chip.addEventListener('click', () => {
+                    document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+                    chip.classList.add('active');
+                    currentCat = chip.dataset.cat;
+                    renderAssets();
+                });
+            });
+            renderAssets();
+        } catch {
+            grid.innerHTML = '<p class="text-center text-[#5c5c6a] col-span-full py-10">Unable to load assets.</p>';
+        }
+    }
+
+    function renderAssets() {
+        const grid = document.getElementById('assetGrid');
+        const prods = currentCat ? allProds.filter(p => p.category === currentCat) : allProds;
+        if (prods.length === 0) {
+            grid.innerHTML = '<p class="text-center text-[#5c5c6a] col-span-full py-10">No assets in this category.</p>';
+            return;
+        }
+        grid.innerHTML = prods.map(p => `
+            <div class="asset-card">
+                <div class="asset-card-media">
+                    <img src="${esc(p.imageUrl)}" alt="${esc(p.name)}" loading="lazy" onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22400%22 height=%22300%22><rect fill=%22%2316161f%22 width=%22400%22 height=%22300%22/><text fill=%22%238b5cf6%22 x=%22200%22 y=%22155%22 text-anchor=%22middle%22 font-size=%2216%22>No Preview</text></svg>'">
+                    <div class="asset-card-overlay"><span class="text-xs text-white font-semibold">Preview</span></div>
+                    <span class="asset-category">${esc(p.category)}</span>
+                </div>
+                <div class="asset-card-body">
+                    <h3>${esc(p.name)}</h3>
+                    <p>${esc(p.description || '')}</p>
+                </div>
+                <div class="asset-card-footer">
+                    <span class="asset-price ${p.price === 0 ? 'free' : ''}">${p.price === 0 ? 'Free' : fmt(p.price)}</span>
+                    <span class="asset-meta">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        ${p.stock > 0 ? p.stock : '—'}
+                    </span>
+                </div>
+            </div>
+        `).join('');
+    }
+
+    loadAssets();
+</script>
+</body>
+</html>

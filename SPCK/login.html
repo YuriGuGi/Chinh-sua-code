@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sign In — UISOCIAL</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #0a0a13;
+        color: #e4e4ed;
+        font-family: "Inter", sans-serif;
+        padding: 20px;
+      }
+      .auth-wrapper {
+        width: min(100%, 880px);
+        min-height: 540px;
+        display: flex;
+        border-radius: 20px;
+        overflow: hidden;
+        background: #15151d;
+        border: 1px solid rgba(139, 92, 246, 0.1);
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5);
+      }
+
+      /* LEFT BRAND PANEL */
+      .auth-brand {
+        width: 42%;
+        background: linear-gradient(
+          160deg,
+          #1a1030 0%,
+          #12101e 60%,
+          #0d0d18 100%
+        );
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 36px 30px;
+        position: relative;
+        overflow: hidden;
+        color: #fff;
+      }
+      .auth-brand::before {
+        content: "";
+        position: absolute;
+        width: 300px;
+        height: 300px;
+        background: radial-gradient(
+          circle,
+          rgba(139, 92, 246, 0.12) 0%,
+          transparent 70%
+        );
+        top: -60px;
+        right: -60px;
+        border-radius: 50%;
+      }
+      .auth-brand-top {
+        position: relative;
+        z-index: 1;
+      }
+      .auth-brand-bottom {
+        position: relative;
+        z-index: 1;
+      }
+
+      /* RIGHT FORM PANEL */
+      .auth-form-panel {
+        width: 58%;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 40px 36px;
+        position: relative;
+      }
+
+      /* TABS */
+      .auth-tabs {
+        display: flex;
+        gap: 0;
+        border: 1px solid rgba(139, 92, 246, 0.1);
+        border-radius: 10px;
+        padding: 3px;
+        background: rgba(0, 0, 0, 0.2);
+        margin-bottom: 28px;
+      }
+      .auth-tab {
+        flex: 1;
+        border: 0;
+        background: transparent;
+        color: #5c5c6a;
+        padding: 9px 12px;
+        border-radius: 8px;
+        font-weight: 600;
+        font-size: 13px;
+        cursor: pointer;
+        transition: all 0.25s;
+      }
+      .auth-tab.active {
+        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        color: #fff;
+      }
+
+      /* INPUTS */
+      .auth-input {
+        width: 100%;
+        padding: 12px 14px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1.5px solid rgba(139, 92, 246, 0.15);
+        border-radius: 10px;
+        color: #e4e4ed;
+        font-size: 14px;
+        outline: none;
+        font-family: "Inter", sans-serif;
+        transition: all 0.3s;
+      }
+      .auth-input:focus {
+        border-color: #8b5cf6;
+        background: rgba(139, 92, 246, 0.05);
+        box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.06);
+      }
+      .auth-input::placeholder {
+        color: #4a4a5a;
+      }
+
+      .auth-msg {
+        min-height: 20px;
+        font-size: 13px;
+        margin-top: 10px;
+      }
+      .auth-msg.success {
+        color: #5ee6a8;
+      }
+      .auth-msg.error {
+        color: #f87171;
+      }
+
+      @media (max-width: 720px) {
+        .auth-wrapper {
+          flex-direction: column;
+          min-height: auto;
+        }
+        .auth-brand {
+          width: 100%;
+          padding: 24px;
+          text-align: center;
+        }
+        .auth-form-panel {
+          width: 100%;
+          padding: 24px;
+        }
+      }
+
+      /* CSS */
+      .back-button {
+        display: inline-flex;
+        text-align: right;
+        padding: 10px 20px;
+        background-color: #8b5cf6;
+        border-radius: 5px;
+        text-decoration: none;
+        color: white;
+        transition: background-color 0.3s;
+        margin-bottom: 30px;
+      }
+
+      .back-button:hover {
+        background-color: #ddd; /* Hiệu ứng hover */
+      }
+
+      .back-logo {
+        width: 20px; /* Kích thước logo */
+        height: 20px;
+        margin-right: 8px; /* Khoảng cách logo và chữ */
+      }
+    </style>
+  </head>
+  <body>
+    <div class="auth-wrapper">
+      <!-- LEFT: Brand -->
+      <div class="auth-brand">
+        <div class="auth-brand-top">
+          <div class="flex items-center gap-2 mb-3">
+            <span
+              class="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center text-white font-black text-xs"
+              >U</span
+            >
+            <span class="font-extrabold text-base tracking-tight"
+              >UISOCIAL</span
+            >
+          </div>
+          <p class="text-white/35 text-xs">Premium Design Assets</p>
+        </div>
+        <div class="auth-brand-bottom">
+          <div class="flex items-center gap-3 mb-3">
+            <img
+              src="https://i.pravatar.cc/44"
+              class="rounded-full ring-2 ring-white/10"
+              alt="avatar"
+            />
+            <div>
+              <p class="font-semibold text-sm">Alex Chen</p>
+              <p class="text-xs text-white/40">Product Designer</p>
+            </div>
+          </div>
+          <p class="text-white/20 text-[11px] leading-relaxed">
+            "UISOCIAL has the best curated design assets I've found. Saves me
+            hours every week."
+          </p>
+        </div>
+      </div>
+
+      <!-- RIGHT: Forms -->
+      <div class="auth-form-panel">
+        <div class="flex justify-end">
+          <button>
+            <a href="index.html" class="back-button"> &laquo </a>
+          </button>
+        </div>
+
+        <!-- Tabs -->
+        <div class="auth-tabs">
+          <button class="auth-tab active" data-tab="login">Sign In</button>
+          <button class="auth-tab" data-tab="register">Register</button>
+          <button class="auth-tab" data-tab="password">Change Password</button>
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form id="loginForm" class="space-y-4">
+          <h2 class="text-2xl font-extrabold text-white mb-1">Welcome back</h2>
+          <p class="text-[#5c5c6a] text-sm mb-4">Sign in to your account</p>
+          <input
+            id="loginEmail"
+            class="auth-input"
+            placeholder="Email"
+            autocomplete="email"
+            required
+          />
+          <input
+            id="loginPassword"
+            class="auth-input"
+            type="password"
+            placeholder="Password"
+            autocomplete="current-password"
+            required
+          />
+          <button type="button" class="btn-primary w-full justify-center" onclick="handleSignin()">
+            Sign In
+          </button>
+          <div class="flex items-center my-4">
+            <div class="flex-grow border-t border-gray-300"></div>
+            <span class="mx-3 text-gray-400 text-sm">or</span>
+            <div class="flex-grow border-t border-gray-300"></div>
+          </div>
+          <button
+            class="w-full flex items-center justify-center gap-2 border border-gray-300 rounded-lg py-2 hover:bg-gray-100 transition">
+          </button>
+            <img
+              src="https://www.svgrepo.com/show/475656/google-color.svg"
+              alt="Google"
+              class="w-5 h-5"
+            />
+            <span class="text-sm font-medium text-gray-700">
+              Login with Google
+            </span>
+          </button>
+          <div id="loginMsg" class="auth-msg"></div>
+        </form>
+
+        <!-- REGISTER FORM -->
+        <form id="registerForm" class="space-y-4" style="display: none">
+          <h2 class="text-2xl font-extrabold text-white mb-1">
+            Create account
+          </h2>
+          <p class="text-[#5c5c6a] text-sm mb-4">Join the community</p>
+          <input
+            id="regUsername"
+            class="auth-input"
+            placeholder="Username"
+            autocomplete="username"
+            required
+          />
+          <input
+            id="regEmail"
+            class="auth-input"
+            type="email"
+            placeholder="Email address"
+            required
+          />
+          <input
+            id="regPassword"
+            class="auth-input"
+            type="password"
+            placeholder="Password (min 6 chars)"
+            minlength="6"
+            required
+          />
+          <input
+            id="confirmPassword"
+            class="auth-input"
+            type="password"
+            placeholder="confitmPassword (rewrite it)"
+            minlength="6"
+            required
+          />
+          <button
+            type="button"
+            class="btn-primary w-full justify-center"
+            onclick="handleSignup()"
+          >
+            Create Account
+          </button>
+          <div id="regMsg" class="auth-msg"></div>
+        </form>
+
+        <!-- CHANGE PASSWORD FORM -->
+        <form id="passwordForm" class="space-y-4" style="display: none">
+          <h2 class="text-2xl font-extrabold text-white mb-1">
+            Change password
+          </h2>
+          <p class="text-[#5c5c6a] text-sm mb-4">
+            Update your account password
+          </p>
+          <input
+            id="cpUsername"
+            class="auth-input"
+            placeholder="Username"
+            autocomplete="username"
+            required
+          />
+          <input
+            id="oldPassword"
+            class="auth-input"
+            type="password"
+            placeholder="Current password"
+            required
+          />
+          <input
+            id="newPassword"
+            class="auth-input"
+            type="password"
+            placeholder="New password (min 6 chars)"
+            minlength="6"
+            required
+          />
+          <button type="submit" class="btn-primary w-full justify-center">
+            Update Password
+          </button>
+          <div id="pwMsg" class="auth-msg"></div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      const API = "";
+
+      // Tab switching
+      document.querySelectorAll(".auth-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          document
+            .querySelectorAll(".auth-tab")
+            .forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+
+          const t = tab.dataset.tab;
+          document.getElementById("loginForm").style.display =
+            t === "login" ? "" : "none";
+          document.getElementById("registerForm").style.display =
+            t === "register" ? "" : "none";
+          document.getElementById("passwordForm").style.display =
+            t === "password" ? "" : "none";
+
+          document.querySelectorAll(".auth-msg").forEach((m) => {
+            m.textContent = "";
+            m.className = "auth-msg";
+          });
+        });
+      });
+
+      function showMsg(el, text, type) {
+        el.textContent = text;
+        el.className = "auth-msg " + type;
+      }
+
+      // Login
+
+      // Change Password
+      document
+        .getElementById("passwordForm")
+        .addEventListener("submit", async (e) => {
+          e.preventDefault();
+          const msg = document.getElementById("pwMsg");
+          const res = await fetch(API + "/api/change-password", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              username: document.getElementById("cpUsername").value,
+              oldPassword: document.getElementById("oldPassword").value,
+              newPassword: document.getElementById("newPassword").value,
+            }),
+          });
+          const data = await res.json();
+          showMsg(msg, data.message, data.success ? "success" : "error");
+          if (data.success) e.target.reset();
+        });
+    </script>
+    <script type="module" src="./firebase_config.js"></script>
+    <script type="module" src="./login.js"></script>
+  </body>
+</html>

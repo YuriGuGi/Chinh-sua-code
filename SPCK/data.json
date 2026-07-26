@@ -1,0 +1,189 @@
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "admin",
+      "password": "$2b$10$RUPoCnQ.nIEUMPI35GZC..iN0UPIW8HFBf06FI4Z/t9OgE48s7EBm",
+      "email": "admin@uisocial.com",
+      "role": "admin",
+      "createdAt": "2026-05-15"
+    },
+    {
+      "id": 2,
+      "username": "nguyenyuri",
+      "email": "yuri.nguyen.hoctap@gmail.com",
+      "password": "$2b$10$BVs0pugymDjfNk0NkeK9suK7u0x5keV.roRiDK/lpX21xdhUxvm2y",
+      "role": "user",
+      "createdAt": "2026-05-15"
+    },
+    {
+      "id": 3,
+      "username": "nguyenguggi",
+      "email": "yuri.nguyen.hoctap@gmail.com",
+      "password": "$2b$10$MumpbiLLBo2lIN3nkFgK.ewOt/k1vpQIWE1XiIWWJ8DJ0Z3l7OxJG",
+      "role": "user",
+      "createdAt": "2026-05-16"
+    }
+  ],
+  "products": [
+    {
+      "id": 1,
+      "name": "Lumina UI kit",
+      "category": "UI Kit",
+      "price": 500000,
+      "description": "Bộ UI Kit cao cấp với hơn 200 component sẵn sàng cho Figma. Thiết kế hiện đại, dễ tùy chỉnh.",
+      "imageUrl": "https://images.unsplash.com/photo-1618788372246-79faff0c3742?w=400",
+      "tags": [
+        "popular"
+      ],
+      "stock": 300
+    },
+    {
+      "id": 2,
+      "name": "Aurora Mobile UI Kit",
+      "category": "UI Kit",
+      "price": 650000,
+      "description": "Bộ giao diện mobile hiện đại với hơn 180 màn hình cho iOS và Android. Thiết kế theo phong cách glassmorphism.",
+      "imageUrl": "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?w=400",
+      "tags": [
+        "mobile",
+        "figma",
+        "premium"
+      ],
+      "stock": 95
+    },
+    {
+      "id": 3,
+      "name": "Neo Finance Dashboard",
+      "category": "Template",
+      "price": 920000,
+      "description": "Dashboard tài chính chuyên nghiệp với charts, analytics, wallet tracking và dark mode đầy đủ.",
+      "imageUrl": "https://images.unsplash.com/photo-1556740749-887f6717d7e4?w=400",
+      "tags": [
+        "dashboard",
+        "react",
+        "premium"
+      ],
+      "stock": 52
+    },
+    {
+      "id": 4,
+      "name": "Soft Shadows Pack",
+      "category": "Asset",
+      "price": 120000,
+      "description": "Bộ shadow presets mềm mại cho UI hiện đại. Bao gồm CSS, Tailwind và Figma styles.",
+      "imageUrl": "https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=400",
+      "tags": [
+        "css",
+        "design"
+      ],
+      "stock": 430
+    },
+    {
+      "id": 5,
+      "name": "Cyberpunk Icons",
+      "category": "Icon Pack",
+      "price": 310000,
+      "description": "Bộ icon phong cách cyberpunk với màu neon và outline độc đáo. Hơn 700 icons SVG.",
+      "imageUrl": "https://images.unsplash.com/photo-1515879218367-8466d910aaa4?w=400",
+      "tags": [
+        "svg",
+        "neon",
+        "popular"
+      ],
+      "stock": 260
+    },
+    {
+      "id": 6,
+      "name": "Portfolio Creator",
+      "category": "Template",
+      "price": 470000,
+      "description": "Template portfolio tối giản dành cho designer và developer. Hỗ trợ responsive hoàn chỉnh.",
+      "imageUrl": "https://images.unsplash.com/photo-1522542550221-31fd19575a2d?w=400",
+      "tags": [
+        "portfolio",
+        "html"
+      ],
+      "stock": 175
+    },
+    {
+      "id": 7,
+      "name": "Clay 3D Illustrations",
+      "category": "3D Asset",
+      "price": 740000,
+      "description": "Bộ illustrations 3D phong cách clay với chất lượng cao, phù hợp cho startup và SaaS.",
+      "imageUrl": "https://images.unsplash.com/photo-1635322966219-b75ed372eb01?w=400",
+      "tags": [
+        "3d",
+        "illustration",
+        "premium"
+      ],
+      "stock": 48
+    },
+    {
+      "id": 8,
+      "name": "Social Media Kit",
+      "category": "UI Kit",
+      "price": 390000,
+      "description": "UI kit dành cho ứng dụng social media với feed, profile, chat và notification screens.",
+      "imageUrl": "https://images.unsplash.com/photo-1611605698335-8b1569810432?w=400",
+      "tags": [
+        "social",
+        "mobile"
+      ],
+      "stock": 140
+    },
+    {
+      "id": 9,
+      "name": "Gradient Mesh Bundle",
+      "category": "Asset",
+      "price": 180000,
+      "description": "50+ gradient mesh backgrounds chất lượng cao cho website, poster và branding.",
+      "imageUrl": "https://images.unsplash.com/photo-1557683316-973673baf926?w=400",
+      "tags": [
+        "gradient",
+        "background"
+      ],
+      "stock": 500
+    },
+    {
+      "id": 10,
+      "name": "SaaS Landing System",
+      "category": "Template",
+      "price": 830000,
+      "description": "Landing page system dành cho SaaS startup với sections dựng sẵn và animation hiện đại.",
+      "imageUrl": "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=400",
+      "tags": [
+        "saas",
+        "tailwind",
+        "premium"
+      ],
+      "stock": 67
+    },
+    {
+      "id": 11,
+      "name": "Free Startup Wireframes",
+      "category": "UI Kit",
+      "price": 0,
+      "description": "Bộ wireframes miễn phí cho startup MVP, bao gồm homepage, pricing và onboarding flow.",
+      "imageUrl": "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=400",
+      "tags": [
+        "free",
+        "wireframe"
+      ],
+      "stock": 999
+    },
+    {
+      "id": 12,
+      "name": "Test ",
+      "category": "Icon Pack",
+      "price": 500000,
+      "description": "good",
+      "imageUrl": "https://images.unsplash.com/photo-1618788372246-79faff0c3742?w=400",
+      "tags": [
+        "popular"
+      ],
+      "stock": 100
+    }
+  ]
+}
